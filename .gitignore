@@ -1,0 +1,26 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Next
+.next
+out
+
+# Build
+dist
+*.tsbuildinfo
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# IDE / OS
+.idea
+.DS_Store
+*.log
+
+# Agents
+.agents
+.cursor

@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+/* Theme / design tokens – do dopasowania do mocków (Ancient Archive, Ethereal, etc.) */
+@theme {
+  --color-primary: #f4af25;
+  --color-background-dark: #181611;
+  --color-surface-dark: #221c15;
+  --color-border-stone: #393328;
+  --color-text-muted: #bab09c;
+  --font-display: "Space Grotesk", sans-serif;
+}
