@@ -1,21 +1,26 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { dragonsHoardProduct } from "@/lib/mocks/product";
+import { ProductDetailView } from "./ProductDetailView";
 
 type Props = { params: Promise<{ slug: string }> };
 
-/**
- * Strona pojedynczego produktu – szkielet.
- * Dane i UI z mocków – później.
- */
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const product = slug === "dragons-hoard" ? dragonsHoardProduct : null;
+  if (!product) return { title: "Product" };
+  return {
+    title: `Ancient Archive – ${product.name} ${product.subtitle ?? ""}`.trim(),
+    description: product.description,
+  };
+}
+
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
   if (!slug) notFound();
 
-  return (
-    <main className="mx-auto max-w-[1280px] px-4 py-8 md:px-10 lg:px-20">
-      <p className="text-text-muted">
-        Produkt: <span className="text-white font-medium">{slug}</span> – treść
-        po dodaniu mocków.
-      </p>
-    </main>
-  );
+  const product = slug === "dragons-hoard" ? dragonsHoardProduct : null;
+  if (!product) notFound();
+
+  return <ProductDetailView product={product} />;
 }

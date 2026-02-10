@@ -1,11 +1,63 @@
 @import "tailwindcss";
 
-/* Theme / design tokens – do dopasowania do mocków (Ancient Archive, Ethereal, etc.) */
+/* Ancient Archive theme */
 @theme {
   --color-primary: #f4af25;
+  --color-primary-glow: rgba(244, 175, 37, 0.5);
+  --color-terracotta: #c27e5e;
+  --color-background-light: #f8f7f5;
   --color-background-dark: #181611;
   --color-surface-dark: #221c15;
   --color-border-stone: #393328;
   --color-text-muted: #bab09c;
   --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Space Grotesk", sans-serif;
+}
+
+body {
+  font-family: var(--font-display);
+}
+
+.text-glow {
+  text-shadow: 0 0 10px rgba(244, 175, 37, 0.3);
+}
+
+.btn-glow {
+  box-shadow: 0 0 20px var(--color-primary-glow);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.btn-glow:hover {
+  box-shadow: 0 0 30px rgba(244, 175, 37, 0.7);
+  transform: translateY(-1px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-stone);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #544c3b;
+}
+
+/* Mist / ambient background (home) */
+.mist-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.25;
+  z-index: 0;
+  pointer-events: none;
+  animation: float 20s infinite ease-in-out;
+}
+@keyframes float {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(20px, -20px); }
+  100% { transform: translate(0, 0); }
 }
